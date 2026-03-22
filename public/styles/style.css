@@ -9,13 +9,13 @@ html{
   scroll-behavior: smooth;
 }
 
+
 .bg{
   background-image: url("../resources/images/background.webp");
   background-position: center;
   background-repeat: no-repeat;
   min-height: 100dvh;
   min-width: 100dvw;
-  color: rgba(255,255,255);
   justify-content: center;
   align-items: center;
   display: flex;
@@ -28,9 +28,11 @@ html{
     align-items: center;
     min-width: 100vw;
     flex-wrap: wrap;
+    user-select: none;
 
 
     .key{
+      position: relative;
       background-color: rgba(0,0,0,.5);
       display: inherit;
       flex-direction: column;
@@ -41,18 +43,20 @@ html{
       margin: 25.5px;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
       border-radius: 5px;
       min-width: 110px;
       min-height: 100px;
       font-weight: bold;
       gap: 5px;
-      transition: 10ms background-color,border-bottom ease-in;
+      color: rgba(255,255,255);
+      transition: 10ms background-color,border-bottom,transform ease-in;
+
 
       span:last-of-type{
         text-transform: uppercase;
         color: rgba(255, 255, 0);
       }
+
 
       kbd{
         font-size: 30px;
@@ -60,16 +64,25 @@ html{
         border-bottom: .5px solid;
         padding: 0 5px 0 5px;
       }
+
+
+      .screen-key{
+        position: absolute;
+        background-color: transparent;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        min-width: 100%;
+        min-height: 100%;
+        z-index: 10;
+      }
     }
 
 
-    /* .key:hover{
+    .playing{
       background-color: rgba(0,0,0,.8);
-    } */
-
-
-    .key:active{
-      background-color: rgba(0,0,0,.8);
+      transform: scale(1.03);
+      outline-color: rgba(255, 255, 0);
 
 
       kbd{
